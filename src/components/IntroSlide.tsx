@@ -36,11 +36,11 @@ export function IntroSlide() {
       )}
 
       {stage >= 3 && (
-        <div className="grid w-full max-w-5xl grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="grid w-full max-w-5xl grid-cols-4 gap-2 sm:gap-4">
           {photos.map((photo) => (
             <div
               key={photo.src}
-              className={`relative aspect-[3/4] max-h-[42vh] overflow-hidden rounded-2xl ${photo.animation}`}
+              className={`relative aspect-[3/4] max-h-[22vh] overflow-hidden rounded-xl sm:max-h-[42vh] sm:rounded-2xl ${photo.animation}`}
             >
               <Image
                 src={photo.src}

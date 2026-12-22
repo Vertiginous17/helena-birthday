@@ -59,6 +59,7 @@ export default async function SlidePage({ params }: Props) {
 
   return (
     <SlideShell
+      key={slug}
       title={slide.title}
       index={index}
       total={slides.length}

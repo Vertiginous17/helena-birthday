@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
 type NavItem = {
   slug: string;
@@ -48,21 +48,30 @@ export function SlideShell({
   children,
 }: Props) {
   const router = useRouter();
+  const pathname = usePathname();
   const [stage, setStage] = useState(0);
+  const navigatingRef = useRef(false);
 
   const previousHref = previous ? `/${previous.slug}` : undefined;
   const nextHref = next ? `/${next.slug}` : undefined;
 
+  // Allow navigation again once the route has changed.
+  useEffect(() => {
+    navigatingRef.current = false;
+  }, [pathname]);
+
   const advance = useCallback(() => {
     if (stage < revealStages) {
       setStage(stage + 1);
-    } else if (nextHref) {
+    } else if (nextHref && !navigatingRef.current) {
+      navigatingRef.current = true;
       router.push(nextHref);
     }
   }, [nextHref, revealStages, router, stage]);
 
   const goBack = useCallback(() => {
-    if (previousHref) {
+    if (previousHref && !navigatingRef.current) {
+      navigatingRef.current = true;
       router.push(previousHref);
     }
   }, [previousHref, router]);
@@ -85,9 +94,20 @@ export function SlideShell({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [advance, goBack]);
 
+  // Tap or click anywhere on the slide to move one step forward (mobile + desktop).
+  function onSurfaceClick(event: React.MouseEvent<HTMLDivElement>) {
+    if (event.button !== 0 || event.defaultPrevented) return;
+    if (isInteractiveTarget(event.target)) return;
+    if (window.getSelection()?.toString()) return;
+    advance();
+  }
+
   return (
     <SlideStageContext.Provider value={stage}>
-      <div className="relative flex h-full flex-col overflow-hidden px-8 py-10 sm:px-12 lg:px-16">
+      <div
+        onClick={onSurfaceClick}
+        className="relative flex h-full cursor-pointer flex-col overflow-hidden touch-manipulation px-5 py-6 sm:cursor-default sm:px-12 sm:py-10 lg:px-16"
+      >
         {backgroundSrc && (
           <>
             <Image
@@ -103,11 +123,11 @@ export function SlideShell({
         )}
 
         {showHeader && (
-          <header className="relative z-10 mb-10 shrink-0">
+          <header className="relative z-10 mb-6 shrink-0 sm:mb-10">
             <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-muted">
               Passo {index + 1} de {total}
             </p>
-            <h1 className="text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
+            <h1 className="text-3xl font-medium tracking-tight text-foreground sm:text-5xl">
               {title}
             </h1>
           </header>
@@ -115,7 +135,7 @@ export function SlideShell({
 
         <div className="relative z-10 flex min-h-0 flex-1 flex-col">{children}</div>
 
-        <footer className="relative z-10 mt-10 flex shrink-0 items-center justify-between border-t border-border pt-6">
+        <footer className="relative z-10 mt-6 flex shrink-0 items-center justify-between gap-3 border-t border-border pt-4 sm:mt-10 sm:pt-6">
           {previous ? (
             <Link
               href={`/${previous.slug}`}
@@ -147,6 +167,9 @@ export function SlideShell({
                     {stage < revealStages ? "Revelar" : "Seguinte"}
                   </span>
                   {next.title}
+                  <span className="block text-[10px] uppercase tracking-wider text-muted/70 sm:hidden">
+                    Toca para avançar
+                  </span>
                 </span>
                 <span
                   aria-hidden="true"
@@ -165,6 +188,9 @@ export function SlideShell({
                     Seguinte
                   </span>
                   {next.title}
+                  <span className="block text-[10px] uppercase tracking-wider text-muted/70 sm:hidden">
+                    Toca para avançar
+                  </span>
                 </span>
                 <span
                   aria-hidden="true"

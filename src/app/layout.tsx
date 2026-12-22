@@ -34,9 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="h-full bg-background text-foreground">
-        <div className="flex h-screen overflow-hidden">
+        <div className="flex h-screen overflow-hidden" style={{ height: "100dvh" }}>
           <Sidebar />
-          <main className="h-full flex-1 overflow-hidden">{children}</main>
+          <main className="h-full flex-1 overflow-hidden pt-14 sm:pt-0">{children}</main>
         </div>
       </body>
     </html>
