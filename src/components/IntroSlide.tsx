@@ -16,18 +16,18 @@ export function IntroSlide() {
   return (
     <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-6 py-4">
       {stage >= 1 && (
-        <p className="animate-fade-in-up text-center text-sm font-medium uppercase tracking-[0.25em] text-muted">
+        <p className="animate-fade-in-up text-center text-sm font-medium uppercase tracking-[0.25em] text-pink">
           Para a minha pessoa favorita
         </p>
       )}
 
       {stage >= 2 && (
         <div className="text-center">
-          <h1 className="animate-fade-in-up font-sans text-4xl font-medium tracking-tight text-foreground sm:text-6xl">
+          <h1 className="animate-fade-in-up font-sans text-4xl font-medium tracking-tight text-pink sm:text-6xl">
             Princesa Helena
           </h1>
           <p
-            className="animate-fade-in-up mt-5 text-lg text-muted sm:text-2xl"
+            className="animate-fade-in-up mt-5 text-lg text-pink-soft sm:text-2xl"
             style={{ animationDelay: "180ms" }}
           >
             a mulher que me derrete o coração todos os dias

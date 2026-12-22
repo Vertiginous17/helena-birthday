@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
@@ -17,6 +18,7 @@ type Props = {
   next?: NavItem;
   revealStages?: number;
   showHeader?: boolean;
+  backgroundSrc?: string;
   children: React.ReactNode;
 };
 
@@ -42,6 +44,7 @@ export function SlideShell({
   next,
   revealStages = 0,
   showHeader = true,
+  backgroundSrc,
   children,
 }: Props) {
   const router = useRouter();
@@ -84,9 +87,23 @@ export function SlideShell({
 
   return (
     <SlideStageContext.Provider value={stage}>
-      <div className="flex h-full flex-col px-8 py-10 sm:px-12 lg:px-16">
+      <div className="relative flex h-full flex-col overflow-hidden px-8 py-10 sm:px-12 lg:px-16">
+        {backgroundSrc && (
+          <>
+            <Image
+              src={backgroundSrc}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover"
+              priority
+            />
+            <div className="absolute inset-0 bg-background/25" />
+          </>
+        )}
+
         {showHeader && (
-          <header className="mb-10 shrink-0">
+          <header className="relative z-10 mb-10 shrink-0">
             <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-muted">
               Passo {index + 1} de {total}
             </p>
@@ -96,9 +113,9 @@ export function SlideShell({
           </header>
         )}
 
-        <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+        <div className="relative z-10 flex min-h-0 flex-1 flex-col">{children}</div>
 
-        <footer className="mt-10 flex shrink-0 items-center justify-between border-t border-border pt-6">
+        <footer className="relative z-10 mt-10 flex shrink-0 items-center justify-between border-t border-border pt-6">
           {previous ? (
             <Link
               href={`/${previous.slug}`}

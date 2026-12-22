@@ -80,6 +80,7 @@ export default async function SlidePage({ params }: Props) {
                     : 0
       }
       showHeader={slug !== "introducao"}
+      backgroundSrc={slug === "introducao" ? "/background/baloon.jpg" : undefined}
     >
       <Content />
     </SlideShell>
