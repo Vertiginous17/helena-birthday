@@ -16,6 +16,7 @@ function AnatomicalHeart() {
   );
 }
 
+
 export function ConclusaoSlide() {
   const stage = useSlideStage();
 
