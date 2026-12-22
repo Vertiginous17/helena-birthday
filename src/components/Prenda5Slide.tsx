@@ -32,7 +32,7 @@ export function Prenda5Slide() {
       )}
       {stage >= 3 && (
         <p className="animate-fade-in-up text-base leading-relaxed text-foreground/80 sm:text-lg">
-          Espero que não tenhas dores na garganta para conseguires cantar nesse dia.
+          Espero que não tenhas dores na garganta para conseguires cantar nesse dia. Abre o livro!
         </p>
       )}
       {stage >= 4 && (
